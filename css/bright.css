@@ -67,3 +67,4 @@ body{background:var(--cream)}
 .footer em,.footer .brand span{color:#A8470A}
 .footer .mkt a,.footer .mkt a:visited{color:#4A3428;background:#fff;border-color:rgba(106,55,39,.25)}
 .stores h2 em{margin-left:.25em}
+.footer .mkt,.footer .mkt .lbl{color:#6A5446!important}.footer .mkt a{color:#4A3428!important}
