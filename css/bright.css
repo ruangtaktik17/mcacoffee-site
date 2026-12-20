@@ -37,3 +37,33 @@ body{background:var(--cream)}
 .stores .btn.ghost{color:var(--coffee);box-shadow:inset 0 0 0 1.5px rgba(106,55,39,.4)}
 .stores .chip,.stores [data-f]{color:var(--coffee);border-color:rgba(106,55,39,.35);background:#fff}
 .b2b .eyebrow{color:#FFE0BF}.b2b .btn.gold{background:#FFC24B;color:#33231B;box-shadow:none}.b2b .btn.gold:hover{background:#FFD27A}
+
+/* ===== Latar lebih hidup: gradasi warna merek + foto, mengikuti pola band B2B ===== */
+/* Hero: foto lebih terlihat, krem hangat memudar ke oranye lembut di kanan */
+.hero:before{background:linear-gradient(90deg,rgba(255,248,238,.95) 0%,rgba(255,236,212,.82) 42%,rgba(232,120,43,.16) 100%),linear-gradient(0deg,rgba(255,248,238,.92),transparent 28%)}
+.hero:after{background:radial-gradient(50% 60% at 10% 15%,rgba(255,194,75,.40),transparent 62%),radial-gradient(45% 55% at 100% 0%,rgba(232,120,43,.22),transparent 60%)}
+/* Perjalanan kopi + 3 pintu: krem ke persik dengan cahaya hangat */
+.journey{background:radial-gradient(60% 50% at 85% 0%,rgba(255,194,75,.28),transparent 65%),linear-gradient(180deg,#FFF8EE 0%,#FFEBD2 100%)}
+.doors{background:radial-gradient(55% 60% at 10% 100%,rgba(47,107,74,.12),transparent 65%),linear-gradient(180deg,#FFEBD2 0%,#FFF8EE 100%)}
+.doors .door,.doors a,.dgrid>*{box-shadow:0 10px 26px rgba(106,55,39,.10)}
+/* Belanja: katalog dan keranjang */
+.catalog,.kat{background:radial-gradient(55% 40% at 100% 0%,rgba(255,194,75,.20),transparent 65%),linear-gradient(180deg,#FFFFFF 0%,#FFF3E2 100%)}
+.xp{background:radial-gradient(50% 45% at 0% 0%,rgba(47,107,74,.10),transparent 65%),linear-gradient(180deg,#FFF3E2 0%,#FFF8EE 100%)}
+.cart{background:radial-gradient(50% 50% at 100% 100%,rgba(255,194,75,.22),transparent 65%),linear-gradient(180deg,#FFF8EE,#FFE6C8)}
+/* Mampir: foto kedai dengan gradasi terakota ke emas, kartu putih di atasnya */
+.stores{background:#BD4B09 var(--img-store) center/cover no-repeat;color:#fff}
+.stores:before{background:linear-gradient(135deg,rgba(150,58,6,.92) 0%,rgba(189,75,9,.82) 45%,rgba(232,150,43,.55) 100%)}
+.stores .eyebrow{color:#FFE0BF}.stores h2,.stores .head h2{color:#fff}.stores h2 em{color:#FFD27A}.stores .head p{color:#FFF1DE}
+.stores .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55)}
+.stores .chip.on{background:#fff!important;color:#8A3606!important;border-color:#fff!important}
+.stores .eyebrow:before,.stores .eyebrow:after{background:#FFE0BF}
+/* Layanan: pita hangat di atas */
+#layanan{background:radial-gradient(60% 45% at 100% 0%,rgba(255,194,75,.30),transparent 65%),radial-gradient(50% 40% at 0% 30%,rgba(47,107,74,.10),transparent 65%),linear-gradient(180deg,#FFF3E2 0%,#FFF8EE 60%)}
+/* Footer: pasir ke persik */
+.footer{background:linear-gradient(180deg,#F8E4C8 0%,#F3CFA3 100%);color:#5A4538}
+@media(max-width:900px){.stores{background-attachment:scroll}}
+/* Footer: teks dan pil terbaca di latar pasir */
+.footer p,.footer .lbl,.footer .mkt .lbl{color:#6A5446}
+.footer em,.footer .brand span{color:#A8470A}
+.footer .mkt a,.footer .mkt a:visited{color:#4A3428;background:#fff;border-color:rgba(106,55,39,.25)}
+.stores h2 em{margin-left:.25em}
