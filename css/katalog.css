@@ -36,3 +36,16 @@ span.kv{cursor:default}
 .mk-i em{font-style:normal;display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#F4A262}
 .mk-i strong{color:#fff;white-space:nowrap;font-size:15px}
 @media(max-width:800px){.mk-cols{grid-template-columns:1fr;gap:20px}#menu-kedai{padding:18px}}
+
+/* Layanan & B2B: dua jalur */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 44px}
+.path{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:#fff;border:1px solid #ead8c2;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
+.path:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(59,34,20,.12);border-color:#E9B48C}
+.path>span{font-size:30px}.path b{display:block;font:600 20px Georgia,serif;color:var(--coffee)}.path em{font-style:normal;color:var(--muted);font-size:14px}
+.path i{margin-left:auto;font-style:normal;font-size:22px;color:var(--orange)}
+.jhead{margin:0 0 22px;scroll-margin-top:90px}.jhead h2{font-size:clamp(28px,3.6vw,42px);margin:8px 0 6px}.jhead p{margin:0;color:var(--muted);max-width:620px}
+.xc .xf{font-size:13px;font-weight:700;color:var(--green)}
+.b2bt{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.b2bt span{padding:6px 14px;border-radius:30px;background:rgba(255,248,238,.14);border:1px solid rgba(255,248,238,.3);color:#fff;font-size:13px;font-weight:600}
+.b2bn{margin:12px 0 0;font-size:13px;color:#DCE9E0}
+#b2b{scroll-margin-top:70px}
+@media(max-width:700px){.paths{grid-template-columns:1fr;margin-bottom:34px}}
