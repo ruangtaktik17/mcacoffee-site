@@ -1,7 +1,9 @@
 (function(){
 "use strict";
 /* Isi nomor WhatsApp resmi (format 62xxxxxxxxxx) agar tombol pesan aktif. */
-const WA_NUMBER="";
+const WA_NUMBER="6285218816819";
+/* URL Web App Apps Script (Google Sheet "MCA Leads & Pesanan"). Kosong = data tidak disimpan. */
+const LEADS_URL="";
 const PT=[[170000,90000,40000,25000],[180000,95000,45000,28000],[250000,130000,60000,35000],[220000,115000,50000,30000],[315000,165000,80000,45000],[280000,145000,70000,40000],[345000,175000,90000,50000],[340000,170000,85000,48000],[500000,260000,140000,75000],[600000,310000,165000,90000],[450000,230000,100000,60000]];const RW={"Blend":"Kopi Susu Blend|0,Blend Premium|1,Blend Specialty (Full Arabica)|2,MCA Signature Blend|3","Arabica":"Gayo Natural|4,Flores Bajawa|5,Solok|5,Toraja|5,Mandailing|5,Sidikalang|5,Gayo Wine|6,Cikuray|5,Ciwidey|5,Bali Kintamani|5,Papua|5,Kerinci|5,Puntang Wine|6,Puntang Wash|5,Halu Banana|7,Garut Nanas|5,Jagong Jeget Anaerob|6,Arabica Black Jasmine|8,Arabica Sindoro|5,Arabica Markisa|9","Robusta":"Dampit|0,Temanggung|0,Lampung|0,Toraja|0,Sidikalang|0,Bengkulu|0,Bogor|0","Beans Import":"R. Vietnam|1,Brazil|10,Geisha|10,Ethiopia|10","Liberica & Excelsa":"Liberica Jambi|4,Excelsa Ijen|4,Liberica Bogor|4"};const raw={};for(const c in RW)raw[c]=RW[c].split(',').map(x=>{const[n,t]=x.split('|');return [n,...PT[+t]];});
 const FX='https://files.leadconnectorhq.com/file/';
 const learn=[{n:"Arabika",g:"◒",d:"Umumnya aromatik dengan rasa yang beragam. Tiap asal punya ceritanya sendiri.",f:"Arabica",img:FX+"6b26cf65b5461a1d58ba8fb5/image-6vdtuujgnpbei6vr.jpeg"},{n:"Robusta",g:"◉",d:"Umumnya lebih strong dan pahit. Cocok buat kamu yang butuh kopi yang nendang.",f:"Robusta",img:FX+"6b26cf870fa10ffa2cd34d95/image-n49hkroj6hfopqvp.jpeg"},{n:"Liberika",g:"◌",d:"Bijinya besar, aromanya khas. Belum banyak yang kenal, makanya seru dicoba.",f:"Liberica & Excelsa",img:FX+"6b26cfab2bf66533594c9b06/image-zzxpegupzee6uobs.jpeg"},{n:"Ekselsa",g:"✦",d:"Karakternya unik dan beda dari yang lain. Buat kamu yang suka eksplor rasa baru.",f:"Liberica & Excelsa",img:FX+"6b26cfcc4654d87179e6f38f/image-oejobpwf516kgoap.jpeg"}];
@@ -28,6 +30,7 @@ function xcard(x,act){return `<article class="xc reveal in"><figure><img loading
 function renderXP(){
   $('xprod').innerHTML=XPROD.map(x=>xcard(x,(x.kat?`<a class="btn gold" href="#katalog">Lihat katalog</a><button type="button" class="btn ghost" data-where="${esc(x.w)}">Cek di kedai</button>`:(x.w?`<button type="button" class="btn ghost" data-where="${esc(x.w)}">Cek di kedai</button>`:`<button type="button" class="btn ghost" data-inq="Tanya Produk" data-iqm="${esc(x.t)}">Tanya admin</button>`)+`<a class="btn gold" href="${SHOPS[1].u}" target="_blank" rel="noopener" data-shop="1">Beli online</a>`))).join('');
   $('xserv').innerHTML=XSERV.map(x=>xcard(x,`<button type="button" class="btn gold" data-inq="${esc(x.k)}">${esc(x.b)}</button>`)).join('');}
+function saveLead(type,data){if(!LEADS_URL)return;try{const b=JSON.stringify(Object.assign({type:type},data));if(navigator.sendBeacon){navigator.sendBeacon(LEADS_URL,new Blob([b],{type:'text/plain'}));}else{fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:b,keepalive:true}).catch(function(){});}}catch(_){}}
 function iqMsg(){return `Halo MCA Coffee! Saya ingin bertanya soal: ${$('iq-k').value}\nNama: ${$('iq-n').value.trim()}\nWhatsApp: ${$('iq-p').value.trim()}${$('iq-b').value.trim()?'\nUsaha: '+$('iq-b').value.trim():''}\n${$('iq-m').value.trim()}`;}
 function openIq(k,m){$('iq-k').value=k||'Tanya Produk';$('iq-m').value=m?'Saya tertarik dengan '+m+'.':'';$('iqnote').textContent='';$('iqsend').textContent=WA_NUMBER?'Kirim via WhatsApp':'Kirim Permintaan';$('iqmodal').hidden=false;$('iq-n').focus();}
 function renderLearn(){
@@ -152,7 +155,7 @@ document.addEventListener('click',e=>{
     if(d.inq){openIq(d.inq,d.iqm);}
     if(t.id==='iqclose'){$('iqmodal').hidden=true;}
     if(t.id==='iqsend'){let ok=true;$('iqe-n').textContent='';$('iqe-p').textContent='';if($('iq-n').value.trim().length<2){$('iqe-n').textContent='Isi nama kamu.';ok=false;}if(!/^(\+?62|0)8\d{7,12}$/.test($('iq-p').value.replace(/[\s-]/g,''))){$('iqe-p').textContent='Contoh: 081234567890';ok=false;}
-      if(ok){if(WA_NUMBER){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(iqMsg()),'_blank','noopener');}$('iqnote').textContent=WA_NUMBER?'Membuka WhatsApp…':'Permintaan tercatat (mode prototype). Admin akan menghubungimu begitu WhatsApp resmi aktif.';}}
+      if(ok){saveLead('lead',{kebutuhan:$('iq-k').value,nama:$('iq-n').value.trim(),wa:$('iq-p').value.trim(),usaha:$('iq-b').value.trim(),catatan:$('iq-m').value.trim()});if(WA_NUMBER){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(iqMsg()),'_blank','noopener');}$('iqnote').textContent=WA_NUMBER?'Terima kasih! Membuka WhatsApp untuk lanjut ngobrol dengan tim MCA.':'Permintaan tercatat (mode prototype). Admin akan menghubungimu begitu WhatsApp resmi aktif.';}}
     if(d.go){go(Number(d.go));}
     if(d.q!==undefined){const it=cart[Number(d.q)];if(it){it.qty=Math.min(it.mx||999,Math.max(1,it.qty+Number(d.dq)));paintCart();}}
     if(d.mode){co.mode=d.mode;paintCart();}
@@ -163,6 +166,7 @@ document.addEventListener('click',e=>{
     if(t.id==='copyorigin'){const a='Toko Kopi Depok, '+stores[0].maps;try{navigator.clipboard.writeText(a).then(()=>{t.textContent='tersalin ✓';},()=>{t.textContent=a;});}catch(_){t.textContent=a;}}
     if(d.pay){co.pay=d.pay;paintCart();}
     if(t.id==='place'){const n=wib();co.order='MCA-'+String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*9000));
+      const sa=stores[co.store];const og=ongkir();saveLead('order',{order:co.order,nama:co.name,wa:co.phone,alamat:co.mode==='pickup'?'Ambil di '+(sa?sa.name:'-')+' ('+(co.slot||'-')+')':co.addr+', '+co.area+' '+co.postal,kirim:co.mode==='pickup'?'Ambil di kedai':(co.courier==='sameday'?'Sameday':'Reguler')+(REGIONS[co.region]?' · '+REGIONS[co.region][0]:''),ongkir:og?og.fee:0,item:cart.map(function(x){return x.name+' — '+x.size+(x.gear?'':' — '+x.grind)+' x'+x.qty;}).join('\n'),total:sum()+(co.mode==='delivery'&&og?og.fee:0),catatan:(co.note||'')+' | Bayar: '+(co.pay==='qris'?'QRIS':'Transfer')});
       if(WA_NUMBER){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message()),'_blank','noopener');}co.step=5;paintCart();}
     if(t.id==='copy'){const txt=message();const done=()=>{$('sendnote').textContent='Ringkasan tersalin.';};try{navigator.clipboard.writeText(txt).then(done,done);}catch(_){done();}}
     if(t.id==='again'){cart.length=0;Object.assign(co,{step:1,store:-1,slot:'',order:''});paintCart();const b=$('beans');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth'});}
