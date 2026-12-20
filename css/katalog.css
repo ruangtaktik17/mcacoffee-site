@@ -1,0 +1,38 @@
+/* Katalog turunan (Manual Brew & Perlengkapan) dan Menu Kedai */
+.kat{background:var(--paper)}
+.kat-bar{margin:0 0 14px}
+.kat-bar input{width:100%;max-width:520px;padding:12px 18px;border-radius:30px;border:1px solid var(--tan);background:#fff;font:inherit;color:var(--ink)}
+.kat .chips .chip{background:#fff;color:var(--coffee);border-color:var(--tan)}
+.kat .chip small{opacity:.7;margin-left:5px}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kcard{background:#fff;border:1px solid #efdfcd;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.kph{aspect-ratio:1;position:relative;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#EAD6BF,#C79A75)}
+.kph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.kbd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kcat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:800}
+.kbd h3{font-size:18px;margin:0;line-height:1.25}
+.kvs{display:flex;gap:6px;flex-wrap:wrap}
+.kv{border:1px solid var(--tan);background:var(--paper);border-radius:20px;padding:4px 10px;font-weight:600;font-size:12px;font-family:inherit;color:var(--coffee);cursor:pointer}
+span.kv{cursor:default}
+.kv.on{background:var(--coffee);color:#fff;border-color:var(--coffee)}
+.kv[disabled]{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.kpr{font-weight:800;font-size:18px;color:var(--brown);margin-top:auto}
+.kst{font-size:12px;font-weight:700}.kst.ok{color:var(--green)}.kst.lo{color:var(--orange)}.kst.no{color:#a33}.kst.q{color:var(--muted)}
+.kadd{justify-content:center;padding:11px 14px;font-size:14px}.kadd[disabled]{background:#ccb9a4;cursor:not-allowed}
+.xc .btn.link{background:none;color:var(--brown);padding:13px 8px;text-decoration:underline}
+@media(max-width:980px){.kgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.kgrid{grid-template-columns:repeat(2,1fr);gap:10px}.kbd{padding:10px}.kbd h3{font-size:15px}}
+@media(max-width:380px){.kgrid{grid-template-columns:1fr}}
+/* Menu Kedai */
+#menu-kedai{margin:6px 0 30px;padding:24px;border-radius:20px;background:rgba(255,248,238,.06);border:1px solid rgba(244,162,98,.28)}
+.mk-head h3{margin:0;font-size:clamp(24px,3vw,32px);color:#fff}
+.mk-head p{margin:4px 0 12px;color:#dccab2}
+.mk-flag{display:inline-block;margin:0 0 16px;padding:6px 12px;border-radius:20px;background:rgba(244,162,98,.16);color:#F4A262;font-size:12px;font-weight:700}
+.mk-cols{display:grid;grid-template-columns:3fr 2fr;gap:28px}
+.mk-g h4{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F4A262}
+.mk-i{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,248,238,.12)}
+.mk-i b{display:block;color:#fff;font-size:15px}
+.mk-i span{display:block;color:#dccab2;font-size:13px}
+.mk-i em{font-style:normal;display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#F4A262}
+.mk-i strong{color:#fff;white-space:nowrap;font-size:15px}
+@media(max-width:800px){.mk-cols{grid-template-columns:1fr;gap:20px}#menu-kedai{padding:18px}}

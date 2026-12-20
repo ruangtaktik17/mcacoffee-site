@@ -5,7 +5,10 @@ Situs statis (HTML, CSS, JS biasa) untuk mcacoffee.id. Tanpa proses build.
 ## Struktur
 - `index.html`: halaman (3 tampilan: Beranda, Belanja, Layanan & B2B)
 - `css/style.css`: gaya
-- `js/app.js`: katalog, keranjang, checkout, form layanan
+- `js/app.js`: katalog biji, keranjang, checkout, form layanan
+- `js/katalog.js` dan `js/katalog-data.js`: katalog Manual Brew & Perlengkapan (42 produk) dan Menu Kedai
+- `css/katalog.css`: gaya katalog dan Menu Kedai
+- `images/`: foto katalog (sementara, dari listing marketplace; ganti dengan foto asli MCA)
 - `js/logo3d.js`: logo 3D di hero (three.js dari CDN)
 
 ## Pasang di Cloudflare Pages

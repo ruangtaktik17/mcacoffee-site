@@ -16,16 +16,17 @@ const HOURS='Buka 09.00–22.00 WIB';
 const filters=['Semua','Biji Kopi','Alat & Aksesoris','Mesin Kopi'];
 const $=id=>document.getElementById(id);
 let cat='Blend',cart=[],selMap={},storeFilter='Semua';
+window.MCA={fmt:n=>'Rp '+Number(n).toLocaleString('id-ID'),esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),add:function(it){const old=cart.find(x=>x.key===it.key);if(old){if(old.qty>=(old.mx||999))return false;old.qty++;}else cart.push(it);paintCart();return true;}};
 const fmt=n=>'Rp '+Number(n).toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SHOPS=[{n:'TikTok Shop',u:'https://vt.tiktok.com/ZS9aHEEnxpfCa-NRF6i/',c:'#FE2C55'},{n:'Tokopedia',u:'https://tk.tokopedia.com/ZSGbsS6sx/',c:'#03AC0E'}];
 const shopBtns=()=>SHOPS.map((x,i)=>`<a class="mk" href="${x.u}" target="_blank" rel="noopener" data-shop="${i}"><i style="background:${x.c}"></i>${x.n}</a>`).join('');
 function renderShops(){document.querySelectorAll('[data-mkt]').forEach(el=>{el.innerHTML=`<span class="lbl">${esc(el.dataset.mkt)}</span>`+shopBtns();});}
-const XPROD=[{t:'Manual Brew & Perlengkapan',g:'Untuk rumah',d:'Dripper, kertas V60, moka pot, kettle, timbangan, sampai gelas saji.',i:'6b26e6262bf665335950098d/image-8avcyn4zhcbqgqtw.jpeg',w:'Alat & Aksesoris'},{t:'Coffee Machines & Grinders',g:'Rumah & usaha',d:'Mesin espresso dan grinder untuk rumah maupun kedai. Kami bantu pilih yang pas.',i:'6b26e648b5461a1d58be0e19/image-q0iio6slpmuwj6f6.jpeg',w:'Mesin Kopi'},{t:'Drip Bag Simple',g:'Praktis',d:'Sobek, gantung di cangkir, tuang air panas. Pas buat di kantor, traveling, atau jadi hadiah.',i:'6b26e6669e14be218eefa959/image-jk4nf031ywzx98l6.jpeg',w:''}];
+const XPROD=[{t:'Manual Brew & Perlengkapan',g:'Untuk rumah',d:'Dripper, kertas V60, moka pot, kettle, timbangan, sampai gelas saji.',i:'6b26e6262bf665335950098d/image-8avcyn4zhcbqgqtw.jpeg',w:'Alat & Aksesoris',kat:1},{t:'Coffee Machines & Grinders',g:'Rumah & usaha',d:'Mesin espresso dan grinder untuk rumah maupun kedai. Kami bantu pilih yang pas.',i:'6b26e648b5461a1d58be0e19/image-q0iio6slpmuwj6f6.jpeg',w:'Mesin Kopi'},{t:'Drip Bag Simple',g:'Praktis',d:'Sobek, gantung di cangkir, tuang air panas. Pas buat di kantor, traveling, atau jadi hadiah.',i:'6b26e6669e14be218eefa959/image-jk4nf031ywzx98l6.jpeg',w:''}];
 const XSERV=[{t:'Jasa Service Mesin',g:'Teknisi',d:'Perawatan rutin, pembersihan, dan perbaikan mesin espresso serta grinder.',i:'6b26e684b5461a1d58be16f5/image-cjlag4lfk9pfgh2j.jpeg',k:'Service Mesin'},{t:'Training Barista',g:'Kelas praktik',d:'Untuk pemula sampai tim kedai: espresso, steaming susu, latte art, manual brew.',i:'6b26e6ac9e14be218eefb328/image-gmnxrjbzoysujtx3.jpeg',k:'Training Barista'},{t:'Konsultasi End-to-End',g:'Buka kedai',d:'Mau buka kedai? Kami dampingi dari konsep, mesin, menu, sampai buka.',i:'6b26e6dd4654d87179ea8a13/image-ecs9r6zjmdwfl5ra.jpeg',k:'Konsultasi Bisnis Kopi'}];
 function xcard(x,act){return `<article class="xc reveal in"><figure><img loading="lazy" alt="${esc(x.t)}" src="${FX+x.i}"></figure><div class="bd"><span class="xtag">${esc(x.g)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="xa">${act}</div></div></article>`;}
 function renderXP(){
-  $('xprod').innerHTML=XPROD.map(x=>xcard(x,(x.w?`<button type="button" class="btn ghost" data-where="${esc(x.w)}">Cek di kedai</button>`:`<button type="button" class="btn ghost" data-inq="Tanya Produk" data-iqm="${esc(x.t)}">Tanya admin</button>`)+`<a class="btn gold" href="${SHOPS[1].u}" target="_blank" rel="noopener" data-shop="1">Beli online</a>`)).join('');
+  $('xprod').innerHTML=XPROD.map(x=>xcard(x,(x.kat?`<a class="btn gold" href="#katalog">Lihat katalog</a><button type="button" class="btn ghost" data-where="${esc(x.w)}">Cek di kedai</button>`:(x.w?`<button type="button" class="btn ghost" data-where="${esc(x.w)}">Cek di kedai</button>`:`<button type="button" class="btn ghost" data-inq="Tanya Produk" data-iqm="${esc(x.t)}">Tanya admin</button>`)+`<a class="btn gold" href="${SHOPS[1].u}" target="_blank" rel="noopener" data-shop="1">Beli online</a>`))).join('');
   $('xserv').innerHTML=XSERV.map(x=>xcard(x,`<button type="button" class="btn gold" data-inq="${esc(x.k)}">Tanya ${esc(x.t.split(' ')[0]==='Jasa'?'Service':x.t.split(' ')[0])}</button>`)).join('');}
 function iqMsg(){return `Halo MCA Coffee! Saya ingin bertanya soal: ${$('iq-k').value}\nNama: ${$('iq-n').value.trim()}\nWhatsApp: ${$('iq-p').value.trim()}${$('iq-b').value.trim()?'\nUsaha: '+$('iq-b').value.trim():''}\n${$('iq-m').value.trim()}`;}
 function openIq(k,m){$('iq-k').value=k||'Tanya Produk';if(m)$('iq-m').value='Saya tertarik dengan '+m+'.';$('iqnote').textContent='';$('iqsend').textContent=WA_NUMBER?'Kirim via WhatsApp':'Kirim Permintaan';$('iqmodal').hidden=false;$('iq-n').focus();}
@@ -59,13 +60,13 @@ const REGIONS=[['Jabodetabek',10000],['Jawa Barat & Banten (luar Jabodetabek)',1
 const FREE_MIN=0;
 const GRAMS={'100 g':100,'200 g':200,'500 g':500,'1 kg':1000};
 function sameDayOpen(){const n=wib(),c=SD_CUTOFF.split('.').map(Number);return n.getHours()*60+n.getMinutes()<c[0]*60+c[1];}
-function ongkir(){if(co.region===''||!REGIONS[co.region])return null;const r=cart.reduce((a,x)=>a+(GRAMS[x.size]||250)*x.qty,0)*1.05/1000;const kg=Math.max(1,Math.floor(r)+(r%1>0.3?1:0));const free=FREE_MIN>0&&sum()>=FREE_MIN;return {kg,fee:free?0:kg*REGIONS[co.region][1],free};}
+function ongkir(){if(co.region===''||!REGIONS[co.region])return null;const r=cart.reduce((a,x)=>a+(x.g||GRAMS[x.size]||250)*x.qty,0)*1.05/1000;const kg=Math.max(1,Math.floor(r)+(r%1>0.3?1:0));const free=FREE_MIN>0&&sum()>=FREE_MIN;return {kg,fee:free?0:kg*REGIONS[co.region][1],free};}
 function wib(){const d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+420)*60000);}
 function slots(){const n=wib(),out=[];let m=n.getHours()*60+n.getMinutes()+60;m=Math.ceil(m/30)*30;
   for(let t=Math.max(m,540);t<=1290&&out.length<4;t+=30)out.push('Hari ini '+String(Math.floor(t/60)).padStart(2,'0')+'.'+String(t%60).padStart(2,'0'));
   ['09.00','11.00','14.00','17.00'].forEach(h=>out.push('Besok '+h));return out;}
 function message(){const s=stores[co.store];
-  const lines=cart.map(x=>`• ${x.name} — ${x.size} — ${x.grind} — ${x.qty}x = ${fmt(x.qty*x.price)}`);
+  const lines=cart.map(x=>`• ${x.name} — ${x.size}${x.gear?'':' — '+x.grind} — ${x.qty}x = ${fmt(x.qty*x.price)}`);
   const how=co.mode==='pickup'?`Ambil di: ${s?s.name:'-'} (${co.slot||'-'})`:`Kirim ke: ${co.addr}, ${co.area} ${co.postal}\nKurir: ${co.courier==='sameday'?'Sameday GoSend/GrabExpress · '+(co.sd==='admin'?'dipesankan admin':'pembeli pesan kurir sendiri'):'Reguler JNE/SiCepat/J&T · '+(REGIONS[co.region]?REGIONS[co.region][0]:'')+(ongkir()?' · estimasi ongkir '+fmt(ongkir().fee)+' ('+ongkir().kg+' kg)':'')}`;
   return `Halo MCA Coffee! Pesanan ${co.order||'(baru)'}\n${lines.join('\n')}\nSubtotal: ${fmt(sum())}\n${how}\nNama: ${co.name}\nWhatsApp: ${co.phone}\nPembayaran: ${co.pay==='qris'?'QRIS':'Transfer bank'}${co.note?'\nCatatan: '+co.note:''}\nMohon konfirmasi ${co.mode==='delivery'&&!(co.courier==='sameday'&&co.sd==='self')?'ongkir, ':''}ketersediaan, dan instruksi pembayaran. Terima kasih.`;}
 function stepper(){[...$('steps').children].forEach((li,i)=>{li.className=i+1<co.step?'on':(i+1===co.step?'now':'');});$('proto').hidden=!!WA_NUMBER;}
@@ -76,7 +77,7 @@ function paintCart(){
   if(!cart.length&&co.step<5)co.step=1;
   stepper();const el=$('co');let h='';
   if(co.step===1){
-    h=cart.length?cart.map((x,i)=>`<div class="ci"><div><b>${esc(x.name)}</b><div class="sub">${esc(x.size)} · ${fmt(x.price)}</div><select data-grind="${i}" aria-label="Gilingan ${esc(x.name)}">${GRINDS.map(g=>`<option${g===x.grind?' selected':''}>${g}</option>`).join('')}</select></div><div style="text-align:right"><b>${fmt(x.price*x.qty)}</b><br><span class="qty"><button type="button" data-q="${i}" data-dq="-1" aria-label="Kurangi">−</button><span>${x.qty}</span><button type="button" data-q="${i}" data-dq="1" aria-label="Tambah">+</button></span><br><button type="button" class="del" data-del="${i}">Hapus</button></div></div>`).join('')
+    h=cart.length?cart.map((x,i)=>`<div class="ci"><div><b>${esc(x.name)}</b><div class="sub">${esc(x.size)} · ${fmt(x.price)}</div>${x.gear?'':`<select data-grind="${i}" aria-label="Gilingan ${esc(x.name)}">${GRINDS.map(g=>`<option${g===x.grind?' selected':''}>${g}</option>`).join('')}</select>`}</div><div style="text-align:right"><b>${fmt(x.price*x.qty)}</b><br><span class="qty"><button type="button" data-q="${i}" data-dq="-1" aria-label="Kurangi">−</button><span>${x.qty}</span><button type="button" data-q="${i}" data-dq="1" aria-label="Tambah">+</button></span><br><button type="button" class="del" data-del="${i}">Hapus</button></div></div>`).join('')
       +`<div class="rv t"><span>Subtotal</span><span>${fmt(sum())}</span></div><p class="note">Pilih gilingan sesuai alat seduhmu. Belum yakin? Pilih "Biji utuh" supaya lebih awet.</p><p class="note">Lebih nyaman checkout di marketplace? ${SHOPS.map((x,i)=>`<a href="${x.u}" target="_blank" rel="noopener" data-shop="${i}" style="color:var(--orange);font-weight:700">${x.n}</a>`).join(' · ')}</p><div class="nav2"><a class="btn ghost lt" href="#beans">+ Tambah biji lain</a><button class="btn gold" type="button" data-go="2">Lanjut ke Pengiriman</button></div>`
       :`<p>Keranjangmu masih kosong. Yuk, pilih biji dulu.</p><a class="btn gold" href="#beans">Pilih Biji Kopi</a>`;
   }else if(co.step===2){
@@ -110,7 +111,7 @@ function paintCart(){
     <div class="nav2"><button class="btn ghost lt" type="button" data-go="2">← Pengiriman</button><button class="btn gold" type="button" data-go="4">Cek Pesanan</button></div>`;
   }else if(co.step===4){
     const s=stores[co.store];
-    h=cart.map(x=>`<div class="rv"><span>${esc(x.name)} · ${esc(x.size)} · ${esc(x.grind)} × ${x.qty}</span><span>${fmt(x.qty*x.price)}</span></div>`).join('')
+    h=cart.map(x=>`<div class="rv"><span>${esc(x.name)} · ${esc(x.size)}${x.gear?'':' · '+esc(x.grind)} × ${x.qty}</span><span>${fmt(x.qty*x.price)}</span></div>`).join('')
     +`<div class="rv t"><span>Subtotal</span><span>${fmt(sum())}</span></div>
     ${(()=>{if(co.mode==='pickup')return '<div class="rv"><span>Ambil di toko</span><span>Gratis</span></div>';if(co.courier==='sameday')return '<div class="rv"><span>Ongkir sameday</span><span>'+(co.sd==='admin'?'Sesuai tarif aplikasi, dikonfirmasi admin':'Kamu bayar langsung di aplikasi kurir')+'</span></div>';const e=ongkir();return e?'<div class="rv"><span>Estimasi ongkir ('+e.kg+' kg)</span><span>'+fmt(e.fee)+'</span></div><div class="rv t"><span>Estimasi total</span><span>'+fmt(sum()+e.fee)+'</span></div>':'';})()}
     <div class="summary" style="white-space:normal"><b>${co.mode==='pickup'?'🏬 Ambil di '+esc(s?s.name:'-'):'🛵 Dikirim · '+(co.courier==='sameday'?'Sameday ('+(co.sd==='admin'?'dipesankan admin':'kurir kamu pesan sendiri')+')':'Reguler · '+(REGIONS[co.region]?REGIONS[co.region][0]:''))}</b><br>${co.mode==='pickup'?esc(co.slot)+' · '+esc(s?s.addr:''):esc(co.addr)+', '+esc(co.area)+' '+esc(co.postal)}<br>${esc(co.name)} · ${esc(co.phone)} · ${co.pay==='qris'?'QRIS':'Transfer bank'}</div>
@@ -153,7 +154,7 @@ document.addEventListener('click',e=>{
     if(t.id==='iqsend'){let ok=true;$('iqe-n').textContent='';$('iqe-p').textContent='';if($('iq-n').value.trim().length<2){$('iqe-n').textContent='Isi nama kamu.';ok=false;}if(!/^(\+?62|0)8\d{7,12}$/.test($('iq-p').value.replace(/[\s-]/g,''))){$('iqe-p').textContent='Contoh: 081234567890';ok=false;}
       if(ok){if(WA_NUMBER){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(iqMsg()),'_blank','noopener');}$('iqnote').textContent=WA_NUMBER?'Membuka WhatsApp…':'Permintaan tercatat (mode prototype). Admin akan menghubungimu begitu WhatsApp resmi aktif.';}}
     if(d.go){go(Number(d.go));}
-    if(d.q!==undefined){const it=cart[Number(d.q)];if(it){it.qty=Math.max(1,it.qty+Number(d.dq));paintCart();}}
+    if(d.q!==undefined){const it=cart[Number(d.q)];if(it){it.qty=Math.min(it.mx||999,Math.max(1,it.qty+Number(d.dq)));paintCart();}}
     if(d.mode){co.mode=d.mode;paintCart();}
     if(d.store!==undefined&&!t.disabled){co.store=Number(d.store);paintCart();}
     if(d.slot){co.slot=d.slot;paintCart();}
