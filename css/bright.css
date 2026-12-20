@@ -1,0 +1,39 @@
+/* Arah warna "Pagi Cerah": krem terang, coklat hanya untuk teks dan aksen, oranye lebih tua agar teks putih terbaca (AA). */
+:root{--cream:#FFF8EE;--paper:#FFFFFF;--ink:#33231B;--muted:#6A5446;--brown:#8A4B2E;--coffee:#6A3727;--espresso:#33231B;--tan:#F1DFC8;--green:#2F6B4A;--orange:#BD4B09;--gold:#BD4B09;--gold2:#D4651A;--sun:#FFC24B;}
+body{background:var(--cream)}
+/* Header terang */
+.nav,.nav.solid,body:not([data-view=home]) .nav{background:rgba(255,248,238,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(106,55,39,.12)}
+.brand{color:var(--coffee)}.brand span{color:var(--orange)}
+.nav nav a{color:#4A3428;opacity:1}.nav nav a:hover,.nav nav a.on{color:var(--orange)}
+#nc{background:var(--orange);color:#fff}
+/* Hero terang: krem di kiri, foto tetap terlihat di kanan */
+.hero{background-color:#FFEFD9;color:var(--ink)}
+.hero:before{background:linear-gradient(90deg,rgba(255,248,238,.97) 0%,rgba(255,248,238,.88) 40%,rgba(255,248,238,.2) 100%),linear-gradient(0deg,rgba(255,248,238,.9),transparent 35%)}
+.hero:after{background:radial-gradient(55% 55% at 12% 18%,rgba(255,194,75,.35),transparent 62%),radial-gradient(45% 55% at 0% 100%,rgba(212,87,13,.12),transparent 60%)}
+.hero h1{color:var(--coffee)}.hero h1 em,em{color:var(--orange)}
+.hero p{color:#5A4538}.hero .eyebrow{color:var(--orange)}
+.btn.gold{background:var(--orange);color:#fff;box-shadow:0 6px 16px rgba(189,75,9,.28)}
+.btn.gold:hover{background:#A53F05}
+.btn.ghost{color:var(--coffee);box-shadow:inset 0 0 0 1.5px rgba(106,55,39,.45)}
+/* Footer lembut */
+.footer,.footer{background:#F3E3CF;color:#5A4538}.footer .brand{color:var(--coffee)}
+/* Band B2B hijau segar */
+.b2b{background-color:#2F6B4A;color:#FFF8EE}
+.b2b:before{background:linear-gradient(90deg,rgba(35,84,56,.94) 0%,rgba(47,107,74,.82) 50%,rgba(47,107,74,.35) 100%)}
+.b2b em{color:var(--sun)}
+.xp-card,.stores{--x:0}
+/* Seksi Mampir (kedai + Menu Kedai) terang */
+.stores{background:#FBEFDD;color:var(--ink)}
+.stores:before{background:linear-gradient(180deg,rgba(255,248,238,.9),rgba(251,239,221,.94))}
+.stores .eyebrow{color:var(--orange)}.stores .head p{color:var(--muted)}.stores h2,.stores h3{color:var(--coffee)}
+.stores h2 em{color:var(--orange)}
+.store{background:#fff;border:1px solid rgba(106,55,39,.14);box-shadow:0 8px 22px rgba(106,55,39,.08);backdrop-filter:none}
+.store small{color:var(--orange)}.store h3{color:var(--coffee)}.store p{color:var(--muted)}.address{color:var(--ink)!important}
+#menu-kedai{background:#fff;border:1px solid rgba(106,55,39,.14);box-shadow:0 8px 22px rgba(106,55,39,.08)}
+.mk-head h3{color:var(--coffee)}.mk-head p{color:var(--muted)}
+.mk-flag{background:#FFE9CC;color:#9A4308}
+.mk-g h4{color:var(--orange)}
+.mk-i{border-bottom-color:rgba(106,55,39,.12)}.mk-i b,.mk-i strong{color:var(--ink)}.mk-i span{color:var(--muted)}.mk-i em{color:#9A4308}
+.stores .btn.ghost{color:var(--coffee);box-shadow:inset 0 0 0 1.5px rgba(106,55,39,.4)}
+.stores .chip,.stores [data-f]{color:var(--coffee);border-color:rgba(106,55,39,.35);background:#fff}
+.b2b .eyebrow{color:#FFE0BF}.b2b .btn.gold{background:#FFC24B;color:#33231B;box-shadow:none}.b2b .btn.gold:hover{background:#FFD27A}
