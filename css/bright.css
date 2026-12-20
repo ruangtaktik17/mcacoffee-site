@@ -68,3 +68,14 @@ body{background:var(--cream)}
 .footer .mkt a,.footer .mkt a:visited{color:#4A3428;background:#fff;border-color:rgba(106,55,39,.25)}
 .stores h2 em{margin-left:.25em}
 .footer .mkt,.footer .mkt .lbl{color:#6A5446!important}.footer .mkt a{color:#4A3428!important}
+
+/* ===== Keterbacaan hero: area teks dijaga terang, foto tetap terlihat ===== */
+.hero:before{background:linear-gradient(90deg,rgba(255,248,238,.96) 0%,rgba(255,244,228,.92) 52%,rgba(255,236,212,.55) 74%,rgba(232,120,43,.10) 100%),linear-gradient(0deg,rgba(255,248,238,.92),transparent 28%)}
+.hero h1 em{margin-left:.18em}
+.hero p{color:#4A3428}
+.hero .mkt{color:#5A4538}.hero .mkt .lbl{color:#5A4538}
+.hero .mkt a,.hero .mkt a:visited{color:#4A3428;background:rgba(255,255,255,.85);border:1px solid rgba(106,55,39,.25)}
+@media(max-width:900px){
+ .hero:before{background:linear-gradient(180deg,rgba(255,248,238,.40) 0%,rgba(255,244,228,.88) 30%,rgba(255,244,228,.96) 58%,rgba(255,248,238,.98) 100%)}
+ .hero h1{text-shadow:0 1px 0 rgba(255,248,238,.7)}
+}
