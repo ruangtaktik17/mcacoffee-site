@@ -27,9 +27,11 @@ function grid(){
 }
 function menu(){
   var el=$('menu-kedai');if(!el||!window.MCA_MENU)return;
-  el.innerHTML='<div class="mk-head"><h3>Menu Kedai</h3><p>Satu menu yang sama di semua kedai MCA Coffee.</p></div><p class="mk-flag">Harga contoh. Menunggu daftar harga resmi dari MCA.</p><div class="mk-cols">'+window.MCA_MENU.map(function(g){
-    return '<div class="mk-g"><h4>'+esc(g.g)+'</h4>'+g.items.map(function(m){return '<div class="mk-i"><div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span><em>'+esc(m[2])+'</em></div><strong>'+fmt(m[3])+'</strong></div>';}).join('')+'</div>';
-  }).join('')+'</div>';
+  var gs=window.MCA_MENU.map(function(g){
+    return '<div class="mk-g"><h4>'+esc(g.g)+'</h4>'+g.items.map(function(m){return '<div class="mk-i"><div><b>'+esc(m[0])+'</b>'+(m[1]?'<span>'+esc(m[1])+'</span>':'')+(m[2]?'<em>'+esc(m[2])+'</em>':'')+'</div><strong>'+fmt(m[3])+'</strong></div>';}).join('')+'</div>';
+  });
+  var cols=gs.length>2?gs[0]+'<div>'+gs.slice(1).join('')+'</div>':gs.join('');
+  el.innerHTML='<div class="mk-head"><h3>Menu Kedai</h3><p>Satu menu yang sama di semua kedai MCA Coffee.</p></div><p class="mk-flag">Harga belum termasuk pajak.</p><div class="mk-cols">'+cols+'</div>';
 }
 document.addEventListener('click',function(e){
   try{
