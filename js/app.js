@@ -74,7 +74,7 @@ function message(){const s=stores[co.store];
   const lines=cart.map(x=>`• ${x.name} — ${x.size}${x.gear?'':' — '+x.grind} — ${x.qty}x = ${fmt(x.qty*x.price)}`);
   const how=co.mode==='pickup'?`Ambil di: ${s?s.name:'-'} (${co.slot||'-'})`:`Kirim ke: ${co.addr}, ${co.area} ${co.postal}\nKurir: ${co.courier==='sameday'?'Sameday GoSend/GrabExpress · '+(co.sd==='admin'?'dipesankan admin':'pembeli pesan kurir sendiri'):'Reguler JNE/SiCepat/J&T · '+(REGIONS[co.region]?REGIONS[co.region][0]:'')+(ongkir()?' · estimasi ongkir '+fmt(ongkir().fee)+' ('+ongkir().kg+' kg)':'')}`;
   return `Halo MCA Coffee! Pesanan ${co.order||'(baru)'}\n${lines.join('\n')}\nSubtotal: ${fmt(sum())}\n${how}\nNama: ${co.name}\nWhatsApp: ${co.phone}\nPembayaran: ${co.pay==='qris'?'QRIS':'Transfer bank'}${co.note?'\nCatatan: '+co.note:''}\nMohon konfirmasi ${co.mode==='delivery'&&!(co.courier==='sameday'&&co.sd==='self')?'ongkir, ':''}ketersediaan, dan instruksi pembayaran. Terima kasih.`;}
-function stepper(){[...$('steps').children].forEach((li,i)=>{li.className=i+1<co.step?'on':(i+1===co.step?'now':'');});$('proto').hidden=!!WA_NUMBER;}
+function stepper(){[...$('steps').children].forEach((li,i)=>{li.className=i+1<co.step?'on':(i+1===co.step?'now':'');});}
 function paintCart(){
   const n=cart.reduce((a,x)=>a+x.qty,0);
   $('nc').textContent=String(n);document.querySelector('.cartbar').classList.toggle('empty',n===0);
