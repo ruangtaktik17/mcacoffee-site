@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 /* Isi nomor WhatsApp resmi (format 62xxxxxxxxxx) agar tombol pesan aktif. */
-const WA_NUMBER="6285218816819";
+const WA_NUMBER="62812324789";
 /* URL Web App Apps Script (Google Sheet "MCA Leads & Pesanan"). Kosong = data tidak disimpan. */
 const LEADS_URL="https://script.google.com/macros/s/AKfycbx5xXJ_mHK7PMxUuJQUMUnaGGy7Hdy4kGOF53KC7fGGgxkRAFpqhhwYv0yu98bItN-rGw/exec";
 const PT=[[170000,90000,40000,25000],[180000,95000,45000,28000],[250000,130000,60000,35000],[220000,115000,50000,30000],[315000,165000,80000,45000],[280000,145000,70000,40000],[345000,175000,90000,50000],[340000,170000,85000,48000],[500000,260000,140000,75000],[600000,310000,165000,90000],[450000,230000,100000,60000]];const RW={"Blend":"Kopi Susu Blend|0,Blend Premium|1,Blend Specialty (Full Arabica)|2,MCA Signature Blend|3","Arabica":"Gayo Natural|4,Flores Bajawa|5,Solok|5,Toraja|5,Mandailing|5,Sidikalang|5,Gayo Wine|6,Cikuray|5,Ciwidey|5,Bali Kintamani|5,Papua|5,Kerinci|5,Puntang Wine|6,Puntang Wash|5,Halu Banana|7,Garut Nanas|5,Jagong Jeget Anaerob|6,Arabica Black Jasmine|8,Arabica Sindoro|5,Arabica Markisa|9","Robusta":"Dampit|0,Temanggung|0,Lampung|0,Toraja|0,Sidikalang|0,Bengkulu|0,Bogor|0","Beans Import":"R. Vietnam|1,Brazil|10,Geisha|10,Ethiopia|10","Liberica & Excelsa":"Liberica Jambi|4,Excelsa Ijen|4,Liberica Bogor|4"};const raw={};for(const c in RW)raw[c]=RW[c].split(',').map(x=>{const[n,t]=x.split('|');return [n,...PT[+t]];});
