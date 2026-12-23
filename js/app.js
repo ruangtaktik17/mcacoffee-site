@@ -126,13 +126,17 @@ function paintCart(){
   }
   el.innerHTML=h;
 }
-function payBlock(){if(co.pay!=='qris')return '';
+function payBlock(){
   const reg=co.mode==='delivery'&&co.courier==='reguler';const og=reg?ongkir():null;const t=sum()+(og?og.fee:0);
+  const wa=m=>'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m);
+  const orderBtn=WA_NUMBER?'<a class="btn '+(reg||co.pay!=='qris'?'gold':'ghost lt')+'" target="_blank" rel="noopener" href="'+wa(message())+'">Kirim Pesanan ke Admin via WhatsApp</a>':'';
+  if(co.pay!=='qris')return '<div class="qr"><h4>Bayar dengan transfer bank</h4><p class="qrt">Admin akan mengirim nomor rekening lewat WhatsApp. Kalau WhatsApp belum terbuka, ketuk tombol di bawah.</p>'+orderBtn+'</div>';
   const msg='Halo MCA Coffee! Saya sudah bayar pesanan '+co.order+' via QRIS.\nJumlah: '+fmt(t)+'\nNama: '+co.name+'\nBukti bayar saya lampirkan di chat ini. Terima kasih.';
+  const proofBtn=WA_NUMBER?'<a class="btn '+(reg?'ghost lt':'gold')+'" target="_blank" rel="noopener" href="'+wa(msg)+'">Kirim Bukti Bayar via WhatsApp</a>':'';
   return '<div class="qr"><h4>Bayar dengan QRIS</h4><p class="qrt">'+(reg?'Estimasi total <b>'+fmt(t)+'</b><br><small>Ongkir final dikonfirmasi admin lewat WhatsApp. Bayar setelah ada jumlah akhir.</small>':'Jumlah yang dibayar <b>'+fmt(t)+'</b>')+'</p>'
   +'<a class="qrimg" href="images/qris-mca.jpg" target="_blank" rel="noopener"><img src="images/qris-mca.jpg" alt="QRIS MCA COFFEE" width="908" height="1280" loading="lazy"></a><small class="qrh">Ketuk gambar untuk memperbesar</small>'
   +'<ol class="qrs"><li>Buka e-wallet atau m-banking, lalu scan QRIS di atas.</li><li>Pastikan nama merchant <b>MCA COFFEE</b>.</li><li>Ketik jumlah bayar sesuai total, karena kode QRIS ini belum mengisi nominal otomatis.</li><li>Kirim bukti bayar ke admin lewat WhatsApp, sertakan nomor pesanan <b>'+esc(co.order)+'</b>.</li></ol>'
-  +(WA_NUMBER?'<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg)+'">Kirim Bukti Bayar via WhatsApp</a>':'')+'</div>';}
+  +'<div class="qrb">'+(reg?orderBtn+proofBtn:proofBtn+orderBtn)+'</div></div>';}
 function check(step){const e={};
   if(step===2){if(co.mode==='pickup'){if(co.store<0)e.store='Pilih toko pengambilan dulu.';if(!co.slot)e.slot='Pilih jam ambil.';}
     else{if(co.addr.trim().length<10)e.addr='Tulis alamat lengkap (min. 10 karakter).';if(co.area.trim().length<3)e.area='Isi kecamatan dan kota.';if(!/^\d{5}$/.test(co.postal.trim()))e.postal='Kode pos 5 angka.';if(co.courier==='reguler'&&co.region==='')e.region='Pilih wilayah tujuan.';if(co.courier==='sameday'&&!sameDayOpen())e.region='Sameday hari ini sudah tutup.';}}
@@ -176,7 +180,7 @@ document.addEventListener('click',e=>{
     if(d.pay){co.pay=d.pay;paintCart();}
     if(t.id==='place'){const n=wib();co.order='MCA-'+String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*9000));
       const sa=stores[co.store];const og=(co.mode==='delivery'&&co.courier==='reguler')?ongkir():null;const plo=saveLead('order',{order:co.order,nama:co.name,wa:co.phone,alamat:co.mode==='pickup'?'Ambil di '+(sa?sa.name:'-')+' ('+(co.slot||'-')+')':co.addr+', '+co.area+' '+co.postal,kirim:co.mode==='pickup'?'Ambil di kedai':(co.courier==='sameday'?'Sameday':'Reguler')+(REGIONS[co.region]?' · '+REGIONS[co.region][0]:''),ongkir:og?og.fee:0,item:cart.map(function(x){return x.name+' — '+x.size+(x.gear?'':' — '+x.grind)+' x'+x.qty;}).join('\n'),total:sum()+(og?og.fee:0),catatan:[co.note||'','Bayar: '+(co.pay==='qris'?'QRIS':'Transfer')].filter(Boolean).join(' | ')});
-      if(WA_NUMBER){openWaAfter('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message()),plo);}co.step=5;paintCart();}
+      if(WA_NUMBER&&co.pay!=='qris'){openWaAfter('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message()),plo);}co.step=5;paintCart();}
     if(t.id==='copy'){const txt=message();const done=()=>{$('sendnote').textContent='Ringkasan tersalin.';};try{navigator.clipboard.writeText(txt).then(done,done);}catch(_){done();}}
     if(t.id==='again'){cart.length=0;Object.assign(co,{step:1,store:-1,slot:'',order:''});paintCart();const b=$('beans');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth'});}
     if(d.map!==undefined){openMap(Number(d.map));}
