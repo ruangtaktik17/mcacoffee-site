@@ -129,14 +129,14 @@ function paintCart(){
 function payBlock(){
   const reg=co.mode==='delivery'&&co.courier==='reguler';const og=reg?ongkir():null;const t=sum()+(og?og.fee:0);
   const wa=m=>'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m);
-  const orderBtn=WA_NUMBER?'<a class="btn '+(reg||co.pay!=='qris'?'gold':'ghost lt')+'" target="_blank" rel="noopener" href="'+wa(message())+'">Kirim Pesanan ke Admin via WhatsApp</a>':'';
+  const orderBtn=WA_NUMBER?'<a class="btn gold" target="_blank" rel="noopener" href="'+wa(message())+'">Kirim Pesanan ke Admin via WhatsApp</a>':'';
   if(co.pay!=='qris')return '<div class="qr"><h4>Bayar dengan transfer bank</h4><p class="qrt">Admin akan mengirim nomor rekening lewat WhatsApp. Kalau WhatsApp belum terbuka, ketuk tombol di bawah.</p>'+orderBtn+'</div>';
-  const msg='Halo MCA Coffee! Saya sudah bayar pesanan '+co.order+' via QRIS.\nJumlah: '+fmt(t)+'\nNama: '+co.name+'\nBukti bayar saya lampirkan di chat ini. Terima kasih.';
-  const proofBtn=WA_NUMBER?'<a class="btn '+(reg?'ghost lt':'gold')+'" target="_blank" rel="noopener" href="'+wa(msg)+'">Kirim Bukti Bayar via WhatsApp</a>':'';
+  const msg='Halo MCA Coffee! Saya sudah bayar pesanan '+co.order+' via QRIS.\nJumlah: '+fmt(t)+'\nNama: '+co.name+'\n'+cart.map(x=>'• '+x.name+' — '+x.size+' x'+x.qty).join('\n')+'\nBukti bayar saya lampirkan di chat ini. Terima kasih.';
+  const proofBtn=WA_NUMBER?'<a class="btn gold" target="_blank" rel="noopener" href="'+wa(msg)+'">Kirim Bukti Bayar via WhatsApp</a>':'';
   return '<div class="qr"><h4>Bayar dengan QRIS</h4><p class="qrt">'+(reg?'Estimasi total <b>'+fmt(t)+'</b><br><small>Ongkir final dikonfirmasi admin lewat WhatsApp. Bayar setelah ada jumlah akhir.</small>':'Jumlah yang dibayar <b>'+fmt(t)+'</b>')+'</p>'
   +'<a class="qrimg" href="images/qris-mca.jpg" target="_blank" rel="noopener"><img src="images/qris-mca.jpg" alt="QRIS MCA COFFEE" width="908" height="1280" loading="lazy"></a><small class="qrh">Ketuk gambar untuk memperbesar</small>'
   +'<ol class="qrs"><li>Buka e-wallet atau m-banking, lalu scan QRIS di atas.</li><li>Pastikan nama merchant <b>MCA COFFEE</b>.</li><li>Ketik jumlah bayar sesuai total, karena kode QRIS ini belum mengisi nominal otomatis.</li><li>Kirim bukti bayar ke admin lewat WhatsApp, sertakan nomor pesanan <b>'+esc(co.order)+'</b>.</li></ol>'
-  +'<p class="qrw"><b>Penting:</b> setelah bayar, <b>screenshot bukti pembayaran QRIS</b> kamu, lalu lampirkan di chat WhatsApp admin. Admin akan mencocokkan pembayaranmu dengan bukti tersebut.</p>'+'<div class="qrb">'+(reg?orderBtn+proofBtn:proofBtn+orderBtn)+'</div></div>';}
+  +'<p class="qrw"><b>Penting:</b> setelah bayar, <b>screenshot bukti pembayaran QRIS</b> kamu, lalu lampirkan di chat WhatsApp admin. Admin akan mencocokkan pembayaranmu dengan bukti tersebut.'+(reg?'<br>Pesanan kirim: chat admin dulu lewat tombol di bawah, bayar setelah admin mengirim jumlah akhir, lalu kirim buktinya di chat yang sama.':'')+'</p>'+'<div class="qrb">'+(reg?orderBtn:proofBtn)+'</div></div>';}
 function check(step){const e={};
   if(step===2){if(co.mode==='pickup'){if(co.store<0)e.store='Pilih toko pengambilan dulu.';if(!co.slot)e.slot='Pilih jam ambil.';}
     else{if(co.addr.trim().length<10)e.addr='Tulis alamat lengkap (min. 10 karakter).';if(co.area.trim().length<3)e.area='Isi kecamatan dan kota.';if(!/^\d{5}$/.test(co.postal.trim()))e.postal='Kode pos 5 angka.';if(co.courier==='reguler'&&co.region==='')e.region='Pilih wilayah tujuan.';if(co.courier==='sameday'&&!sameDayOpen())e.region='Sameday hari ini sudah tutup.';}}
