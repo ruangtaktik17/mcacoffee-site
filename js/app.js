@@ -9,12 +9,11 @@ const FX='https://files.leadconnectorhq.com/file/';
 const learn=[{n:"Arabika",g:"◒",d:"Umumnya aromatik dengan rasa yang beragam. Tiap asal punya ceritanya sendiri.",f:"Arabica",img:FX+"6b26cf65b5461a1d58ba8fb5/image-6vdtuujgnpbei6vr.jpeg"},{n:"Robusta",g:"◉",d:"Umumnya lebih strong dan pahit. Cocok buat kamu yang butuh kopi yang nendang.",f:"Robusta",img:FX+"6b26cf870fa10ffa2cd34d95/image-n49hkroj6hfopqvp.jpeg"},{n:"Liberika",g:"◌",d:"Bijinya besar, aromanya khas. Belum banyak yang kenal, makanya seru dicoba.",f:"Liberica & Excelsa",img:FX+"6b26cfab2bf66533594c9b06/image-zzxpegupzee6uobs.jpeg"},{n:"Ekselsa",g:"✦",d:"Karakternya unik dan beda dari yang lain. Buat kamu yang suka eksplor rasa baru.",f:"Liberica & Excelsa",img:FX+"6b26cfcc4654d87179e6f38f/image-oejobpwf516kgoap.jpeg"}];
 const sizes=[['100 g',4],['200 g',3],['500 g',2],['1 kg',1]];
 const stores=[
- {name:'Toko Kopi Depok',label:'TOKO PUSAT',addr:'Jl. Raya Krukut No. 34B',maps:'Jl. Raya Krukut No. 34B, Depok',desc:'Paling lengkap: Menu Kedai, biji kopi, matcha, alat seduh, sampai mesin kopi. Surganya para home brewer.',has:['Biji Kopi','Alat & Aksesoris','Mesin Kopi']},
- {name:'Jago Rasa Kopi',label:'KEDAI & ALAT SEDUH',addr:'Jl. Cinere Raya No. 28',maps:'Jl. Cinere Raya No. 28, Cinere, Depok',desc:'Ngopi santai di kedai sambil lengkapi alat seduh buat di rumah.',has:['Alat & Aksesoris']},
- {name:'Pawon Coffee',label:'PERKANTORAN',addr:'Kementerian Kehutanan, Lobi 7',maps:'Gedung Manggala Wanabakti, Jakarta',desc:'Kopi andalan buat nemenin jam kerja. Minum di tempat atau bawa ke meja kerja.',has:[]},
- {name:'MCA TSO',label:'PERKANTORAN',addr:'Telkom Landmark Tower, Lantai 7',maps:'Telkom Landmark Tower, Jakarta',desc:'Kopi andalan buat nemenin jam kerja. Minum di tempat atau bawa ke meja kerja.',has:[]}
+ {name:'Toko Kopi Depok',label:'TOKO PUSAT',addr:'Jl. Raya Krukut No. 34B',hrs:'Setiap hari 07.00–22.00 WIB',maps:'Jl. Raya Krukut No. 34B, Depok',desc:'Paling lengkap: Menu Kedai, biji kopi, matcha, alat seduh, sampai mesin kopi. Surganya para home brewer.',has:['Biji Kopi','Alat & Aksesoris','Mesin Kopi']},
+ {name:'Jago Rasa Kopi',label:'KEDAI & ALAT SEDUH',addr:'Jl. Cinere Raya No. 28',hrs:'Senin–Sabtu 07.00–22.00, Minggu 07.00–10.00 WIB',maps:'Jl. Cinere Raya No. 28, Cinere, Depok',desc:'Ngopi santai di kedai sambil lengkapi alat seduh buat di rumah.',has:['Alat & Aksesoris']},
+ {name:'Pawon Coffee',label:'PERKANTORAN',addr:'Kementerian Kehutanan, Lobi 7',hrs:'Setiap hari 09.00–22.00 WIB',maps:'Gedung Manggala Wanabakti, Jl. Gatot Subroto No. 1, Jakarta Pusat',desc:'Kopi andalan buat nemenin jam kerja. Minum di tempat atau bawa ke meja kerja.',has:[]},
+ {name:'MCA TSO',label:'PERKANTORAN',addr:'Telkom Landmark Tower, Lantai 7',hrs:'Setiap hari 09.00–22.00 WIB',maps:'Telkom Landmark Tower, Jl. Gatot Subroto Kav. 52, Jakarta Selatan',desc:'Kopi andalan buat nemenin jam kerja. Minum di tempat atau bawa ke meja kerja.',has:[]}
 ];
-const HOURS='Buka 09.00–22.00 WIB';
 const filters=['Semua','Biji Kopi','Alat & Aksesoris','Mesin Kopi'];
 const $=id=>document.getElementById(id);
 let cat='Blend',cart=[],selMap={},storeFilter='Semua';
@@ -42,7 +41,7 @@ function renderStores(){
   $('chips').innerHTML=filters.map(f=>`<button type="button" class="chip ${storeFilter===f?'on':''}" data-sf="${esc(f)}" aria-pressed="${storeFilter===f}">${esc(f)}</button>`).join('');
   $('stores').innerHTML=stores.map((s,i)=>{
     const show=storeFilter==='Semua'||s.has.includes(storeFilter);
-    return `<article class="store ${show?'':'hide'}"><small>${esc(s.label)}</small><h3>${esc(s.name)}</h3><div class="pills"><span class="hours">${HOURS}</span><span class="menu-pill">☕ Menu Kedai · Dine-in &amp; Take Away</span></div><p class="address">${esc(s.addr)}</p><p>${esc(s.desc)}</p><div class="actions"><button type="button" class="btn ghost" data-map="${i}">Lihat Rute</button><button class="btn gold" data-pick="${i}" type="button">Ambil di Sini</button></div></article>`;
+    return `<article class="store ${show?'':'hide'}"><small>${esc(s.label)}</small><h3>${esc(s.name)}</h3><div class="pills"><span class="hours">${esc(s.hrs)}</span><span class="menu-pill">☕ Menu Kedai · Dine-in &amp; Take Away</span></div><p class="address">${esc(s.addr)}</p><p>${esc(s.desc)}</p><div class="actions"><button type="button" class="btn ghost" data-map="${i}">Lihat Rute</button><button class="btn gold" data-pick="${i}" type="button">Ambil di Sini</button></div></article>`;
   }).join('');
 }
 function render(){
@@ -90,7 +89,7 @@ function paintCart(){
     if(co.mode==='pickup'){
       const el2=stores.map((s,i)=>eligible(s)?i:-1).filter(i=>i>=0);if(co.store<0&&el2.length===1)co.store=el2[0];
       h+=`<label>Ambil di toko mana?</label><div class="optl">${stores.map((s,i)=>{const ok=eligible(s);return `<button type="button" class="opt2 ${co.store===i?'sel':''}" data-store="${i}" ${ok?'':'disabled'}><span><b>${esc(s.name)}</b><small>${ok?esc(s.addr)+' · Gratis, tanpa ongkir':'Biji kopi belum dijual di kedai ini'}</small></span><span>${co.store===i?'✓':''}</span></button>`;}).join('')}</div><p class="err" id="e-store"></p>
-      <label>Jam ambil</label><div class="slots">${slots().map(t=>`<button type="button" class="slot ${co.slot===t?'sel':''}" data-slot="${t}">${t}</button>`).join('')}</div><p class="err" id="e-slot"></p><p class="note">Kedai buka 09.00–22.00 WIB. Pesanan siap paling cepat 1 jam setelah dikonfirmasi.</p>`;
+      <label>Jam ambil</label><div class="slots">${slots().map(t=>`<button type="button" class="slot ${co.slot===t?'sel':''}" data-slot="${t}">${t}</button>`).join('')}</div><p class="err" id="e-slot"></p><p class="note">Jam buka tiap kedai ada di bagian Kedai. Pesanan siap paling cepat 1 jam setelah dikonfirmasi.</p>`;
     }else{
       const sdOpen=sameDayOpen();
       h+=`<label>Mau dikirim kapan?</label><div class="optl"><button type="button" class="opt2 ${co.courier==='sameday'?'sel':''}" data-courier="sameday" ${sdOpen?'':'disabled'}><span><b>⚡ Sameday · GoSend / GrabExpress</b><small>${sdOpen?'Sampai hari ini · khusus Jabodetabek · pesan sebelum '+SD_CUTOFF+' WIB':'Sameday hari ini sudah tutup (batas '+SD_CUTOFF+' WIB). Pilih Reguler atau Ambil di Toko.'}</small></span><span>${co.courier==='sameday'?'✓':''}</span></button><button type="button" class="opt2 ${co.courier==='reguler'?'sel':''}" data-courier="reguler"><span><b>📦 Reguler · JNE / SiCepat / J&amp;T</b><small>2–4 hari kerja · seluruh Indonesia · ada estimasi ongkir</small></span><span>${co.courier==='reguler'?'✓':''}</span></button></div>`;
@@ -160,7 +159,7 @@ function go(n){if(n>co.step&&!check(co.step))return;co.step=n;paintCart();const 
 function setPick(i){if(stores[i]&&eligible(stores[i])){co.mode='pickup';co.store=i;}else if(stores[i]){co.mode='pickup';}
   if(cart.length&&co.step!==2)co.step=2;paintCart();}
 function openMap(i){const st=stores[i];if(!st)return;const q=encodeURIComponent(st.maps);
-  $('mapname').textContent=st.name;$('mapaddr').textContent=st.addr+' · '+HOURS;
+  $('mapname').textContent=st.name;$('mapaddr').textContent=st.addr+' · '+st.hrs;
   $('mapframe').src='https://maps.google.com/maps?q='+q+'&z=16&output=embed';
   $('maplink').href='https://www.google.com/maps/search/?api=1&query='+q;$('mapnote').textContent='';
   $('mapcopy').dataset.addr=st.name+', '+st.maps;$('maplink').hidden=(window.origin==='null');$('mapmodal').hidden=false;$('mapclose').focus();}
